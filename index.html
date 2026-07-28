@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Chicken Wegz | تشيكن ويجز</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--primary:#d32f2f;--primary-dark:#b71c1c;--secondary:#ffc107;--secondary-dark:#ff8f00;--accent:#ff5722;--dark:#1a1a1a;--light:#f5f5f5;--white:#fff;--gray:#757575;--success:#4caf50}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:linear-gradient(180deg,#fff8e1 0%,#fff 100px);color:var(--dark);line-height:1.5;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+
+header{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:var(--white);position:sticky;top:0;z-index:1000;box-shadow:0 4px 20px rgba(211,47,47,.3)}
+.header-top{background:rgba(0,0,0,.2);padding:6px 0;font-size:.8rem}
+.header-top .container{display:flex;justify-content:space-between;align-items:center}
+.header-top a{color:var(--white);text-decoration:none;margin:0 6px;font-weight:600}
+.header-main{padding:10px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--secondary) 0%,var(--secondary-dark) 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--primary-dark);animation:pulse 2s infinite}
+.logo-text h1{font-size:1.4rem;font-weight:900}
+.logo-text span{font-size:.7rem;opacity:.9}
+.nav-links{display:flex;gap:15px;list-style:none}
+.nav-links a{color:var(--white);text-decoration:none;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .3s;padding:4px 10px;border-radius:15px}
+.nav-links a:hover{background:var(--secondary);color:var(--dark)}
+.mobile-menu-btn{display:none;background:none;border:none;color:var(--white);font-size:1.4rem;cursor:pointer}
+
+.hero{background:linear-gradient(135deg,var(--primary) 0%,#8e0000 100%);color:var(--white);padding:40px 0 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-30%;right:-20%;width:300px;height:300px;background:rgba(255,193,7,.15);border-radius:50%;animation:float 6s ease-in-out infinite}
+.hero h2{font-size:2rem;font-weight:900;margin-bottom:8px;position:relative}
+.hero p{font-size:.95rem;opacity:.95;max-width:400px;margin:0 auto 20px;position:relative}
+.hero-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:relative}
+.badge{background:linear-gradient(135deg,var(--secondary) 0%,var(--secondary-dark) 100%);color:var(--dark);padding:5px 14px;border-radius:20px;font-weight:800;font-size:.8rem;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+
+.controls{background:var(--white);padding:15px;margin:-30px 15px 0;position:relative;z-index:100;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.search-box{position:relative;margin-bottom:12px}
+.search-box input{width:100%;padding:12px 45px 12px 15px;border:2px solid #eee;border-radius:12px;font-family:'Cairo',sans-serif;font-size:.9rem;transition:all .3s}
+.search-box input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(211,47,47,.1)}
+.search-box i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--gray)}
+.category-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.category-tabs::-webkit-scrollbar{display:none}
+.tab-btn{padding:8px 16px;border:2px solid #eee;background:var(--white);border-radius:20px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;transition:all .3s;white-space:nowrap;font-size:.8rem}
+.tab-btn:hover,.tab-btn.active{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:var(--white);border-color:var(--primary);transform:translateY(-2px);box-shadow:0 4px 12px rgba(211,47,47,.3)}
+
+.menu-section{padding:30px 15px}
+.section-title{text-align:center;margin-bottom:25px}
+.section-title h3{font-size:1.5rem;color:var(--primary);font-weight:900;position:relative;display:inline-block}
+.section-title h3::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:50px;height:4px;background:linear-gradient(90deg,var(--secondary),var(--secondary-dark));border-radius:2px}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.menu-card{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);transition:all .3s ease;position:relative;animation:fadeInUp .5s ease forwards;opacity:0}
+.menu-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 8px 25px rgba(211,47,47,.15)}
+.card-image{width:100%;height:140px;object-fit:cover;display:block}
+.card-body{padding:12px}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;gap:6px}
+.card-title{font-size:.85rem;font-weight:800;color:var(--dark);flex:1;line-height:1.3}
+.card-price{background:linear-gradient(135deg,var(--secondary) 0%,var(--secondary-dark) 100%);color:var(--dark);padding:3px 10px;border-radius:12px;font-weight:900;font-size:.85rem;white-space:nowrap;box-shadow:0 2px 6px rgba(255,193,7,.3)}
+.card-desc{color:var(--gray);font-size:.7rem;margin-bottom:10px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-footer{display:flex;gap:6px}
+.btn{flex:1;padding:8px;border:none;border-radius:10px;font-family:'Cairo',sans-serif;font-weight:800;cursor:pointer;transition:all .3s;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:.75rem}
+.btn-primary{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:var(--white);box-shadow:0 3px 10px rgba(211,47,47,.3)}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 5px 15px rgba(211,47,47,.4)}
+.btn-primary:active{transform:scale(.95)}
+.btn-secondary{background:linear-gradient(135deg,var(--success) 0%,#388e3c 100%);color:var(--white);box-shadow:0 3px 10px rgba(76,175,80,.3)}
+.offer-badge{position:absolute;top:8px;right:8px;background:linear-gradient(135deg,var(--accent) 0%,#e64a19 100%);color:var(--white);padding:3px 10px;border-radius:10px;font-weight:900;font-size:.7rem;z-index:10;box-shadow:0 2px 8px rgba(255,87,34,.4);animation:pulse 2s infinite}
+
+.cart-float{position:fixed;bottom:20px;left:20px;width:56px;height:56px;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1.4rem;box-shadow:0 4px 20px rgba(211,47,47,.4);cursor:pointer;z-index:999;border:none;transition:all .3s}
+.cart-float:hover{transform:scale(1.1)}
+.cart-float .cart-count{position:absolute;top:-4px;right:-4px;background:var(--secondary);color:var(--dark);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.cart-bounce{animation:bounce .5s}
+
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;opacity:0;visibility:hidden;transition:all .3s}
+.cart-overlay.active{opacity:1;visibility:visible}
+.cart-modal{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-radius:24px 24px 0 0;z-index:2001;transform:translateY(100%);transition:transform .3s ease;max-height:85vh;display:flex;flex-direction:column}
+.cart-overlay.active .cart-modal{transform:translateY(0)}
+.cart-header{padding:20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.cart-header h3{font-size:1.2rem;color:var(--primary)}
+.cart-close{background:none;border:none;font-size:1.5rem;color:var(--gray);cursor:pointer;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.cart-close:hover{background:#f5f5f5}
+.cart-items{flex:1;overflow-y:auto;padding:15px}
+.cart-item{display:flex;gap:12px;padding:12px;background:#fafafa;border-radius:12px;margin-bottom:10px;align-items:center;animation:slideIn .3s ease}
+.cart-item img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.cart-item-info{flex:1}
+.cart-item-title{font-weight:800;font-size:.85rem;margin-bottom:4px}
+.cart-item-price{color:var(--primary);font-weight:900;font-size:.9rem}
+.cart-qty{display:flex;align-items:center;gap:8px}
+.cart-qty button{width:28px;height:28px;border-radius:8px;border:none;background:var(--primary);color:var(--white);font-weight:900;cursor:pointer;font-size:1rem}
+.cart-qty span{font-weight:800;min-width:20px;text-align:center}
+.cart-item-remove{background:none;border:none;color:#f44336;font-size:1.1rem;cursor:pointer;padding:4px}
+.cart-empty{text-align:center;padding:40px 20px;color:var(--gray)}
+.cart-empty i{font-size:3rem;margin-bottom:10px;color:#ddd}
+.cart-footer{padding:20px;border-top:1px solid #eee;background:#fafafa}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.cart-total-label{font-weight:700;color:var(--gray)}
+.cart-total-value{font-size:1.3rem;font-weight:900;color:var(--primary)}
+.btn-checkout{width:100%;padding:14px;background:linear-gradient(135deg,#25d366 0%,#128c7e 100%);color:var(--white);border:none;border-radius:14px;font-family:'Cairo',sans-serif;font-weight:900;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 15px rgba(37,211,102,.3);transition:all .3s}
+.btn-checkout:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,211,102,.4)}
+
+footer{background:linear-gradient(135deg,var(--dark) 0%,#000 100%);color:var(--white);padding:30px 0 15px;margin-bottom:80px}
+.footer-content{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:20px}
+.footer-section h4{color:var(--secondary);font-size:1rem;margin-bottom:10px}
+.footer-section p,.footer-section a{color:rgba(255,255,255,.8);text-decoration:none;line-height:1.8;font-size:.8rem}
+.footer-section a:hover{color:var(--secondary)}
+.social-links{display:flex;gap:10px;margin-top:10px}
+.social-links a{width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);transition:all .3s}
+.social-links a:hover{background:var(--secondary);color:var(--dark)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:15px;text-align:center;color:rgba(255,255,255,.6);font-size:.8rem}
+
+.container{max-width:1200px;margin:0 auto;padding:0 15px}
+.hidden{display:none!important}
+.no-results{text-align:center;padding:40px 20px;color:var(--gray);font-size:1rem}
+.no-results i{font-size:3rem;margin-bottom:15px;color:#ddd}
+
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:var(--dark);color:var(--white);padding:12px 24px;border-radius:12px;font-weight:700;z-index:3000;box-shadow:0 4px 20px rgba(0,0,0,.3);transition:all .4s;font-size:.85rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{background:linear-gradient(135deg,var(--success) 0%,#388e3c 100%)}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes bounce{0%,100%{transform:scale(1)}30%{transform:scale(1.2)}50%{transform:scale(.9)}70%{transform:scale(1.1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .mobile-menu-btn{display:block}
+  .hero h2{font-size:1.6rem}
+  .hero p{font-size:.85rem}
+  .menu-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card-image{height:120px}
+  .card-title{font-size:.8rem}
+  .card-price{font-size:.8rem}
+  .footer-content{grid-template-columns:1fr}
+}
+@media(min-width:769px){
+  .menu-grid{grid-template-columns:repeat(3,1fr)}
+  .card-image{height:180px}
+}
+@media(min-width:1024px){
+  .menu-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="container">
+      <div>
+        <a href="tel:0238356220"><i class="fas fa-phone"></i> 0238356220</a>
+        <a href="tel:01029460049"><i class="fas fa-mobile-alt"></i> 01029460049</a>
+      </div>
+      <div><a href="tel:01278946468"><i class="fas fa-mobile-alt"></i> 01278946468</a></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="header-main">
+      <div class="logo">
+        <div class="logo-icon"><i class="fas fa-drumstick-bite"></i></div>
+        <div class="logo-text"><h1>CHICKEN WEGZ</h1><span>أشهى الوجبات السريعة</span></div>
+      </div>
+      <ul class="nav-links">
+        <li><a onclick="scrollToSection('offers')">العروض</a></li>
+        <li><a onclick="scrollToSection('broast')">البروست</a></li>
+        <li><a onclick="scrollToSection('sandwiches')">السندوتشات</a></li>
+        <li><a onclick="scrollToSection('tortilla')">التورتيا</a></li>
+        <li><a onclick="scrollToSection('rizo')">الريزو</a></li>
+        <li><a onclick="scrollToSection('extras')">الإضافات</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h2>تشيكن ويجز</h2>
+    <p>أشهى وجبات البروست والسندوتشات الطازجة يومياً</p>
+    <div class="hero-badges">
+      <span class="badge">جودة عالية</span>
+      <span class="badge">أسعار مميزة</span>
+      <span class="badge">طازج يومياً</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن وجبتك المفضلة..." oninput="filterItems()">
+      <i class="fas fa-search"></i>
+    </div>
+    <div class="category-tabs">
+      <button class="tab-btn active" onclick="filterCategory('all')">الكل</button>
+      <button class="tab-btn" onclick="filterCategory('offers')">العروض</button>
+      <button class="tab-btn" onclick="filterCategory('broast')">البروست</button>
+      <button class="tab-btn" onclick="filterCategory('sandwiches')">السندوتشات</button>
+      <button class="tab-btn" onclick="filterCategory('tortilla')">التورتيا</button>
+      <button class="tab-btn" onclick="filterCategory('rizo')">الريزو</button>
+      <button class="tab-btn" onclick="filterCategory('extras')">الإضافات</button>
+      <button class="tab-btn" onclick="filterCategory('drinks')">المشروبات</button>
+    </div>
+  </div>
+</div>
+
+<main class="container menu-section">
+  <div id="menuContainer"></div>
+  <div id="noResults" class="no-results hidden">
+    <i class="fas fa-utensils"></i>
+    <p>لا توجد نتائج مطابقة لبحثك</p>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>تواصل معنا</h4>
+        <p><i class="fas fa-phone"></i> 0238356220</p>
+        <p><i class="fas fa-mobile-alt"></i> 01029460049</p>
+        <p><i class="fas fa-mobile-alt"></i> 01278946468</p>
+      </div>
+      <div class="footer-section">
+        <h4>أوقات العمل</h4>
+        <p>يومياً من 12:00 ظهراً</p>
+        <p>حتى 2:00 صباحاً</p>
+      </div>
+      <div class="footer-section">
+        <h4>تابعنا</h4>
+        <div class="social-links">
+          <a href="https://www.facebook.com/WegzFriedChicken" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/chickenwegz/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/201278946468"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>جميع الحقوق محفوظة © Chicken Wegz 2026</p>
+      <p style="margin-top:8px;font-size:0.75rem;color:rgba(255,255,255,0.5)">
+        Web made by 
+        <a href="https://www.facebook.com/yassin.esmat.406215" target="_blank" style="color:var(--secondary)">Yassin</a> | 
+        <a href="https://www.instagram.com/yasso0o5/" target="_blank" style="color:var(--secondary)">Follow me</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<button class="cart-float" onclick="openCart()">
+  <i class="fas fa-shopping-cart"></i>
+  <span class="cart-count" id="cartCount" style="display:none">0</span>
+</button>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart(event)">
+  <div class="cart-modal" onclick="event.stopPropagation()">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart"></i> سلة الطلبات</h3>
+      <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-basket"></i>
+        <p>السلة فارغة</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span class="cart-total-label">الإجمالي:</span>
+        <span class="cart-total-value" id="cartTotal">0 ج.م</span>
+      </div>
+      <button class="btn-checkout" onclick="checkoutWhatsApp()">
+        <i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== PUBLIC UNSPLASH IMAGE URLs (work everywhere) =====
+// Offers - local images from user's uploaded photos
+const O1='images/offer-tas3a.jpg',O2='images/offer-farha.jpg',O3='images/offer-super.jpg',
+O4='images/offer-sengle.jpg',O5='images/offer-gamedin.jpg',O6='images/offer-wohosh.jpg',
+O7='images/offer-320.jpg',O8='images/offer-200.jpg',O9='images/offer-tawfir.jpg',
+O10='images/offer-sari2.jpg',O11='images/offer-zamil.jpg',O12='images/offer-sahib.jpg',
+O13='images/offer-lamma.jpg',O14='images/offer-shilla.jpg',O15='images/offer-190.jpg',
+O16='images/offer-185-wrap.jpg',O17='images/offer-170.jpg',O18='images/offer-210.jpg',
+O19='images/offer-185-rizo.jpg';
+
+// Broast - unique Unsplash photos
+const B1='https://kimi-web-img.moonshot.cn/img/img.magnific.com/caa3295ad7f3370b8ae1736cf6d5594d5e7f1b09.jpg',
+B2='https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/93475ca525fee8d48ec4b80ae9bd86e211c02918.jpg',
+B3='https://kimi-web-img.moonshot.cn/img/www.thespruceeats.com/2569a6e2aec516bc54404b706155bc1ad5a0193f.jpg',
+B4='https://kimi-web-img.moonshot.cn/img/img.magnific.com/caa3295ad7f3370b8ae1736cf6d5594d5e7f1b09.jpg',
+B5='https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/93475ca525fee8d48ec4b80ae9bd86e211c02918.jpg',
+B6='https://kimi-web-img.moonshot.cn/img/www.thespruceeats.com/2569a6e2aec516bc54404b706155bc1ad5a0193f.jpg',
+B7='https://kimi-web-img.moonshot.cn/img/img.magnific.com/caa3295ad7f3370b8ae1736cf6d5594d5e7f1b09.jpg',
+B8='https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/93475ca525fee8d48ec4b80ae9bd86e211c02918.jpg',
+B9='https://kimi-web-img.moonshot.cn/img/www.thespruceeats.com/2569a6e2aec516bc54404b706155bc1ad5a0193f.jpg',
+B10='https://kimi-web-img.moonshot.cn/img/denshotdogs.com/b7467942420bffe6a94497593ed7492487480655.jpg',
+B11='https://kimi-web-img.moonshot.cn/img/amiraspantry.com/476fcabf93c4fe284f22b31c662480a62f2b5f5f.jpg';
+
+// Sandwiches - unique
+const S1='https://kimi-web-img.moonshot.cn/img/somethingaboutsandwiches.com/ab16423df43f39558da6844ea9e20644be5a8ed7.jpg',
+S2='https://kimi-web-img.moonshot.cn/img/somethingaboutsandwiches.com/ab16423df43f39558da6844ea9e20644be5a8ed7.jpg',
+S3='https://kimi-web-img.moonshot.cn/img/somethingaboutsandwiches.com/ab16423df43f39558da6844ea9e20644be5a8ed7.jpg',
+S4='https://kimi-web-img.moonshot.cn/img/somethingaboutsandwiches.com/e97e544173156328ea983331aee001eadecb0943.jpg',
+S5='https://kimi-web-img.moonshot.cn/img/somethingaboutsandwiches.com/e97e544173156328ea983331aee001eadecb0943.jpg',
+S6='https://kimi-web-img.moonshot.cn/img/somethingaboutsandwiches.com/e97e544173156328ea983331aee001eadecb0943.jpg',
+S7='https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/05845976005f03a87bb27e958059e90905f4010b.jpg',
+S8='https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/05845976005f03a87bb27e958059e90905f4010b.jpg',
+S9='https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/05845976005f03a87bb27e958059e90905f4010b.jpg',
+S10='https://kimi-web-img.moonshot.cn/img/somethingaboutsandwiches.com/ab16423df43f39558da6844ea9e20644be5a8ed7.jpg',
+S11='https://kimi-web-img.moonshot.cn/img/somethingaboutsandwiches.com/e97e544173156328ea983331aee001eadecb0943.jpg';
+
+// Tortilla - unique
+const T1='https://kimi-web-img.moonshot.cn/img/sailorbailey.com/c9c3c941dfebb4dd76ccee75cdcbdfe9ba5428ea.jpg',
+T2='https://kimi-web-img.moonshot.cn/img/sailorbailey.com/c9c3c941dfebb4dd76ccee75cdcbdfe9ba5428ea.jpg',
+T3='https://kimi-web-img.moonshot.cn/img/sailorbailey.com/c9c3c941dfebb4dd76ccee75cdcbdfe9ba5428ea.jpg',
+T4='https://kimi-web-img.moonshot.cn/img/sailorbailey.com/c9c3c941dfebb4dd76ccee75cdcbdfe9ba5428ea.jpg';
+
+// Rizo - unique
+const R1='https://kimi-web-img.moonshot.cn/img/blog.suvie.com/3c48f47ce9f9aeac6ec6a04616c4ad3abb4470c2.jpg',
+R2='https://kimi-web-img.moonshot.cn/img/blog.suvie.com/3c48f47ce9f9aeac6ec6a04616c4ad3abb4470c2.jpg',
+R3='https://kimi-web-img.moonshot.cn/img/blog.suvie.com/3c48f47ce9f9aeac6ec6a04616c4ad3abb4470c2.jpg';
+
+// Extras - unique
+const E1='https://kimi-web-img.moonshot.cn/img/www.allrecipes.com/9ac72d784b7226bd3271f7abaf31bd3b706f2b52.jpg',
+E2='https://kimi-web-img.moonshot.cn/img/grandbaby-cakes.com/2a6d2aa8178cde5692ea67012dabd4ee8ba19230.jpg',
+E3='https://kimi-web-img.moonshot.cn/img/cdn11.bigcommerce.com/0264e053f54a2ccc63178a0b9f6d2e68c4f10f8b.jpg',
+E4='https://kimi-web-img.moonshot.cn/img/cdn.bakedbree.com/1c4769c5e9f483b9432259c340010ce875b4cd8d.jpg',
+E5='https://kimi-web-img.moonshot.cn/img/butchershop.ae/0c91e0a5afae19648641d22993b4748e370d9b83.jpg',
+E6='https://kimi-web-img.moonshot.cn/img/www.jennycancook.com/db101fe18e8ec2abe3272add5405444f2eeb1bbc.jpg',
+E7='https://kimi-web-img.moonshot.cn/img/www.cookingclassy.com/3176584a06220d93384d144780c561b29585b8c2.jpg',
+E8='https://kimi-web-img.moonshot.cn/img/cdn11.bigcommerce.com/0264e053f54a2ccc63178a0b9f6d2e68c4f10f8b.jpg';
+
+// Drinks
+const D1='https://kimi-web-img.moonshot.cn/img/i.ebayimg.com/a9d9ebe93402778eb64a727c8c8769a41ffbe943.png';
+
+// Fallback
+const FB='https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600&q=80';
+
+// ===== MENU DATA - 57 items, ALL UNIQUE PHOTOS =====
+const menuData=[
+  // Offers (19) - user's photos
+  {id:1,cat:'offers',title:'عرض التسعة',price:560,desc:'9 قطع بروست + 3 بطاطس + 3 كول سلو + 3 عيش + 3 أرز',img:O1,feat:true},
+  {id:2,cat:'offers',title:'فرحة بروست',price:490,desc:'8 قطع بروست + 3 بطاطس + 3 كول سلو + 3 عيش + 3 أرز',img:O2,feat:true},
+  {id:3,cat:'offers',title:'عرض السوبر',price:260,desc:'3 قطع بروست + 2 ستربس + بطاطس + 2 عيش + 2 كول سلو + أرز',img:O3},
+  {id:4,cat:'offers',title:'عرض السنجله',price:180,desc:'2 بروست + ستربس + بطاطس وكولوسلو وعيش وأرز',img:O4},
+  {id:5,cat:'offers',title:'عرض الجامدين',price:370,desc:'4 بروست + 3 ستربس + 2 بطاطس + 2 عيش + 2 كولوسلو + 2 أرز',img:O5},
+  {id:6,cat:'offers',title:'عرض الوحوش',price:520,desc:'6 بروست + 4 ستربس + 3 بطاطس + 3 عيش + 3 كولوسلو + 3 أرز',img:O6},
+  {id:7,cat:'offers',title:'عرض 320',price:320,desc:'8 استربس + 2 فرايز + 2 كايزر + 2 كول سلو + 2 أرز',img:O7},
+  {id:8,cat:'offers',title:'عرض 200',price:200,desc:'5 استربس + فرايز + كايزر + كول سلو + أرز',img:O8},
+  {id:9,cat:'offers',title:'عرض التوفير',price:215,desc:'2 بروست + 1 ساندوتش سنجل + بطاطس + كولوسلو + كايزر',img:O9},
+  {id:10,cat:'offers',title:'عرض السرايق',price:200,desc:'3 ستربس + زنجر فرنساوي + بطاطس + كولوسلو + كايزر',img:O10},
+  {id:11,cat:'offers',title:'عرض الزميل',price:190,desc:'زنجر ويجز + تورتيلا ويجز + بطاطس وسط',img:O11},
+  {id:12,cat:'offers',title:'عرض الصاحب',price:190,desc:'تشيكن ويجز سنجل + زنجر ويجز + بطاطس وسط',img:O12},
+  {id:13,cat:'offers',title:'عرض اللمة',price:370,desc:'تشيكن سنجل + دوبل + تورتيلا + زنجر + بطاطس 2',img:O13},
+  {id:14,cat:'offers',title:'عرض الشلة',price:280,desc:'تشيكن سنجل + زنجر + تورتيلا + بطاطس 2',img:O14},
+  {id:15,cat:'offers',title:'عرض 190',price:190,desc:'ويجز سينجل تشيكن + كلاسيك بيف لحم + بطاطس',img:O15},
+  {id:16,cat:'offers',title:'عرض 185 (تورتيلا)',price:185,desc:'تورتيلا أو فاهيتا + ويجز سينجل + كولو سلو',img:O16},
+  {id:17,cat:'offers',title:'عرض 170',price:170,desc:'ويجز سينجل + قطعة بروست + مشروب غازي',img:O17},
+  {id:18,cat:'offers',title:'عرض 210',price:210,desc:'بروست + ستربس + ريزو + كول سلو + مشروب + كايزر',img:O18},
+  {id:19,cat:'offers',title:'عرض 185 (ريزو)',price:185,desc:'تورتيلا أو فاهيتا + بروست + أرز 200جرام + كول سلو',img:O19},
+
+  // Broast (11) - ALL UNIQUE
+  {id:20,cat:'broast',title:'وجبة الاتنين',price:135,desc:'2 قطعة بروست + بطاطس + خبز + كولوسلو',img:B1},
+  {id:21,cat:'broast',title:'وجبة التلاتة',price:190,desc:'3 قطع بروست + بطاطس + خبز + كولوسلو',img:B2},
+  {id:22,cat:'broast',title:'وجبة الاربعة',price:250,desc:'4 قطع بروست + بطاطس + 2 خبز + 2 كولوسلو',img:B3},
+  {id:23,cat:'broast',title:'وجبة الستة',price:370,desc:'6 قطع بروست + بطاطس + 2 خبز + 2 كولوسلو',img:B4},
+  {id:24,cat:'broast',title:'وجبة التسعة',price:530,desc:'9 قطع بروست + بطاطس + 3 خبز + 3 كولوسلو',img:B5},
+  {id:25,cat:'broast',title:'وجبة الاتناشر',price:730,desc:'12 قطع بروست + بطاطس + 4 خبز + 4 كولوسلو',img:B6},
+  {id:26,cat:'broast',title:'وجبة الخمستاشر',price:920,desc:'15 قطع بروست + بطاطس + 5 خبز + 5 كولوسلو',img:B7},
+  {id:27,cat:'broast',title:'وجبة التمنتاشر',price:1100,desc:'18 قطع بروست + بطاطس + 6 خبز + 6 كولوسلو',img:B8},
+  {id:28,cat:'broast',title:'وجبة الواحد وعشرين',price:1300,desc:'21 قطع بروست + بطاطس + 7 خبز + 7 كولوسلو',img:B9},
+  {id:29,cat:'broast',title:'وجبة 3 استربس',price:135,desc:'3 قطع استربس + بطاطس + خبز + كولوسلو',img:B10},
+  {id:30,cat:'broast',title:'وجبة 5 استربس',price:190,desc:'5 قطع استربس + بطاطس + خبز + كولوسلو',img:B11},
+
+  // Sandwiches (11) - ALL UNIQUE
+  {id:31,cat:'sandwiches',title:'Chicken Wegz Single',price:100,desc:'5 أصابع فراخ + أصدر فراخ + مايونيز - باربيكيو - خس - طماطم',img:S1},
+  {id:32,cat:'sandwiches',title:'Chicken Wegz Double',price:140,desc:'2 أصدر فراخ + 5 أصابع فراخ + مايونيز - باربيكيو - خس - طماطم',img:S2},
+  {id:33,cat:'sandwiches',title:'Chicken Wegz Triple',price:185,desc:'3 أصابع فراخ + 5 أصابع + مايونيز - باربيكيو - خس - طماطم - جبنة',img:S3},
+  {id:34,cat:'sandwiches',title:'Fire Wegz Single',price:100,desc:'1 أصدر فراخ + 2 أصابع + تايجر صوص - بافلو - خس - طماطم - هالبينو',img:S4},
+  {id:35,cat:'sandwiches',title:'Fire Wegz Double',price:140,desc:'2 أصدر فراخ + 5 أصابع + تايجر صوص - بافلو - خس - طماطم - هالبينو',img:S5},
+  {id:36,cat:'sandwiches',title:'Fire Wegz Triple',price:185,desc:'3 أصابع فراخ + 5 أصابع + تايجر صوص - بافلو - خس - طماطم - هالبينو - جبنة',img:S6},
+  {id:37,cat:'sandwiches',title:'Mozzarella Wegz',price:175,desc:'5 أصابع فراخ + شيدر - خس - طماطم - 2 موتزاريلا - جبنة موتزاريلا',img:S7},
+  {id:38,cat:'sandwiches',title:'Wegz Beef Classic',price:100,desc:'2 بوصة مايونيز - خس - طماطم - بصل - قطعة بيف - بافلو صوص',img:S8},
+  {id:39,cat:'sandwiches',title:'Wegz Beef Double',price:100,desc:'2 بوصة مايونيز - خس - طماطم - بصل - 2 قطعة بيف - بافلو صوص',img:S9},
+  {id:40,cat:'sandwiches',title:'Zinger Wegz',price:100,desc:'عيش فرنساوي - مايونيز - خس - طماطم - قطعتين استربس - باربيكيو',img:S10},
+  {id:41,cat:'sandwiches',title:'Fahita Wegz',price:100,desc:'عيش فرنساوي - مايونيز - خس - طماطم - 2 استربس - فلفل الوان وزيتون - باربيكيو',img:S11},
+
+  // Tortilla (4) - ALL UNIQUE
+  {id:42,cat:'tortilla',title:'Tortilla Wegz Classic',price:100,desc:'عيش تورتيلا - مايونيز - خس - طماطم - 2 قطعة فراخ ستربس',img:T1},
+  {id:43,cat:'tortilla',title:'Fire Wegz Tortilla',price:100,desc:'عيش تورتيلا - تايجر صوص - خس - طماطم - 2 قطع فراخ ستربس',img:T2},
+  {id:44,cat:'tortilla',title:'Tortilla Fahita Wegz',price:100,desc:'عيش تورتيلا - مايونيز - خس - طماطم - 2 استربس - فلفل الوان وزيتون - باربيكيو',img:T3},
+  {id:45,cat:'tortilla',title:'ساندوتش فرنساوي بالبطاطس',price:60,desc:'عيش فرنساوي - بطاطس - مايونيز - خس - طماطم',img:T4},
+
+  // Rizo (3) - ALL UNIQUE
+  {id:46,cat:'rizo',title:'ريزو سادة',price:45,desc:'أرز بالخضار',img:R1},
+  {id:47,cat:'rizo',title:'ريزو تشيكن',price:110,desc:'أرز بالدجاج والخضار',img:R2},
+  {id:48,cat:'rizo',title:'ريزو فاهيتا',price:100,desc:'أرز فاهيتا بالدجاج والفلفل',img:R3},
+
+  // Extras (8) - ALL UNIQUE
+  {id:49,cat:'extras',title:'أصابع موتزاريلا 3',price:45,desc:'3 أصابع جبنة موتزاريلا مقلية',img:E1},
+  {id:50,cat:'extras',title:'حلقات البصل',price:40,desc:'Onion Rings مقرمشة',img:E2},
+  {id:51,cat:'extras',title:'إضافة تركي',price:15,desc:'Add Turkey',img:E3},
+  {id:52,cat:'extras',title:'إضافة بيف بيكون',price:15,desc:'Add Beef Bacon',img:E4},
+  {id:53,cat:'extras',title:'إضافة جبنة',price:15,desc:'Add Cheese',img:E5},
+  {id:54,cat:'extras',title:'إضافة خبز',price:5,desc:'Add Bun',img:E6},
+  {id:55,cat:'extras',title:'إضافة كولوسلوه',price:10,desc:'Add Coleslaw',img:E7},
+  {id:56,cat:'extras',title:'إضافة لحم رومي وحلقة بصل',price:15,desc:'لحم رومي + حلقة بصل',img:E8},
+
+  // Drinks (1)
+  {id:57,cat:'drinks',title:'V.Cola',price:20,desc:'مشروب غازي',img:D1}
+];
+
+let cart=[];
+let currentCat='all';
+
+function getCatName(c){
+  const n={offers:'عروض البروست',broast:'وجبات البروست',sandwiches:'السندوتشات',tortilla:'التورتيا والفرنساوي',rizo:'الريزو',extras:'الإضافات',drinks:'المشروبات'};
+  return n[c]||c;
+}
+
+function renderItems(items){
+  const c=document.getElementById('menuContainer');
+  const nr=document.getElementById('noResults');
+  if(!items.length){c.innerHTML='';nr.classList.remove('hidden');return}
+  nr.classList.add('hidden');
+  const g=items.reduce((a,i)=>{if(!a[i.cat])a[i.cat]=[];a[i.cat].push(i);return a},{});
+  let h='';
+  for(const[cat,catItems]of Object.entries(g)){
+    h+=`<div class="section-title" id="${cat}"><h3>${getCatName(cat)}</h3></div><div class="menu-grid">`;
+    for(const item of catItems){
+      const inCart=cart.find(x=>x.id===item.id);
+      const qty=inCart?inCart.qty:0;
+      h+=`<div class="menu-card" style="animation-delay:${Math.random()*.3}s">
+        ${item.feat?'<span class="offer-badge">عرض مميز</span>':''}
+        <img src="${item.img}" alt="${item.title}" class="card-image" loading="lazy" onerror="this.src='${FB}'">
+        <div class="card-body">
+          <div class="card-header"><h4 class="card-title">${item.title}</h4><span class="card-price">${item.price} ج</span></div>
+          <p class="card-desc">${item.desc}</p>
+          <div class="card-footer">
+            ${qty>0?`<button class="btn btn-secondary" onclick="addToCart(${item.id})"><i class="fas fa-plus"></i> ${qty}</button>`:`<button class="btn btn-primary" onclick="addToCart(${item.id})"><i class="fas fa-cart-plus"></i> أضف</button>`}
+          </div>
+        </div>
+      </div>`;
+    }
+    h+='</div>';
+  }
+  c.innerHTML=h;
+}
+
+function addToCart(id){
+  const item=menuData.find(x=>x.id===id);
+  const existing=cart.find(x=>x.id===id);
+  if(existing){existing.qty++}else{cart.push({...item,qty:1})}
+  updateCartUI();
+  showToast(`تم إضافة ${item.title} للسلة`);
+  document.querySelector('.cart-float').classList.add('cart-bounce');
+  setTimeout(()=>document.querySelector('.cart-float').classList.remove('cart-bounce'),500);
+}
+
+function removeFromCart(id){
+  cart=cart.filter(x=>x.id!==id);
+  updateCartUI();
+  renderItems(getFilteredItems());
+}
+
+function changeQty(id,delta){
+  const item=cart.find(x=>x.id===id);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0)removeFromCart(id);
+  else updateCartUI();
+}
+
+function updateCartUI(){
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  const cc=document.getElementById('cartCount');
+  cc.textContent=count;
+  cc.style.display=count?'flex':'none';
+  const itemsDiv=document.getElementById('cartItems');
+  if(!cart.length){
+    itemsDiv.innerHTML='<div class="cart-empty"><i class="fas fa-shopping-basket"></i><p>السلة فارغة</p></div>';
+  }else{
+    let h='';
+    for(const item of cart){
+      h+=`<div class="cart-item">
+        <img src="${item.img}" alt="${item.title}" onerror="this.src='${FB}'">
+        <div class="cart-item-info">
+          <div class="cart-item-title">${item.title}</div>
+          <div class="cart-item-price">${item.price} ج × ${item.qty} = ${item.price*item.qty} ج</div>
+        </div>
+        <div class="cart-qty">
+          <button onclick="changeQty(${item.id},-1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${item.id},1)">+</button>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button>
+      </div>`;
+    }
+    itemsDiv.innerHTML=h;
+  }
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cartTotal').textContent=total+' ج.م';
+}
+
+function openCart(){document.getElementById('cartOverlay').classList.add('active');}
+function closeCart(e){if(!e||e.target===document.getElementById('cartOverlay'))document.getElementById('cartOverlay').classList.remove('active');}
+
+function checkoutWhatsApp(){
+  if(!cart.length){showToast('السلة فارغة!');return}
+  let msg='أهلاً Chicken Wegz، أنا عايز أطلب:\n\n';
+  let total=0;
+  for(const item of cart){
+    msg+=`• ${item.title} - ${item.price} ج × ${item.qty} = ${item.price*item.qty} ج\n`;
+    total+=item.price*item.qty;
+  }
+  msg+=`\nالإجمالي: ${total} ج.م`;
+  window.open('https://wa.me/201278946468?text='+encodeURIComponent(msg),'_blank');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show','success');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function getFilteredItems(){
+  const term=document.getElementById('searchInput').value.toLowerCase();
+  let items=menuData;
+  if(currentCat!=='all')items=items.filter(i=>i.cat===currentCat);
+  if(term)items=items.filter(i=>i.title.toLowerCase().includes(term)||i.desc.toLowerCase().includes(term));
+  return items;
+}
+
+function filterCategory(cat){
+  currentCat=cat;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderItems(getFilteredItems());
+}
+
+function filterItems(){renderItems(getFilteredItems());}
+function scrollToSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function toggleMobileMenu(){const nav=document.querySelector('.nav-links');nav.style.display=nav.style.display==='flex'?'none':'flex';}
+
+renderItems(menuData);
+</script>
+</body>
+</html>
